@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow"><title>亚朵 · 洗手池洗漱锦囊</title>
+<link rel="stylesheet" href="common.css">
+<style>
+:root{--bg:#f8f4ea;--sheet:#fffaf2;--ink:#282e23;--accent:#35482b;--button:#fffaf1;color-scheme:light}
+main{position:relative;isolation:isolate;--scene:clamp(285px,45svh,410px);padding-inline:18px}
+/* Photo via Unsplash, nn0x3mlbcEU */
+main:before{content:"";position:absolute;inset:0 0 auto;height:calc(var(--scene) - 46px);z-index:-1;background:linear-gradient(#24180de0,transparent 25%,transparent 71%,#f8f4ead9 89%,var(--bg) 100%),url(vanity.jpg) center bottom/cover}
+header{position:absolute;top:max(18px,env(safe-area-inset-top));inset-inline:20px;color:#fffaf0;font-size:12px}
+header b{font-size:14px;font-weight:500}
+#choose,#done{padding-top:calc(var(--scene) - max(19px,env(safe-area-inset-top)) - 82px)}
+h1{font-family:"Songti SC","STSong",serif;font-size:29px;letter-spacing:2px;color:#29391f;text-shadow:0 1px 10px #fff9}
+.intro{font-size:13px;color:#524c42;margin-top:5px;letter-spacing:1px}
+.voice{display:flex;align-items:center;gap:12px;background:linear-gradient(105deg,#485a37,#2e4024);border:1px solid #9ab2cd66;color:#fffaf1;width:100%;border-radius:17px;padding:12px 15px;margin:16px 0;text-align:left;font-size:17px;font-weight:600}
+.voice svg{width:42px;height:42px;background:#f8e9c8;color:#35482b;border-radius:50%;padding:9px}
+.voice small{display:block;color:#edeadd;font-size:12px;font-weight:400;margin-top:2px}
+.wave{margin-left:auto;display:flex;gap:3px;align-items:center;color:#f2ddb0}
+.wave i{height:10px;width:2px;background:currentColor;border-radius:5px}
+.wave i:nth-child(even){height:22px}
+.wave i:nth-child(3){height:32px}
+.wave:after{content:"›";font:25px Arial;margin-left:9px}
+#items{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.item{position:relative;background:linear-gradient(140deg,#fffdf8,#f6ecdb);border:1px solid #dacdb6;border-radius:17px;padding:10px 13px 13px}
+.item.chosen{border-color:var(--accent)}
+.art{display:block;width:100%;text-align:left;height:clamp(78px,13svh,122px);color:#5a664a}
+.item:nth-child(2) .art{color:#8c6043}
+.art svg{height:100%;width:72%;display:block;margin-left:-4px}
+.art:after{content:"";position:absolute;inset:0}
+.item strong,.item small{display:block}
+.item strong{margin:3px 0;font-size:16px;line-height:1.35;font-weight:550}
+.item small{font-size:clamp(11px,3.2vw,14px);color:#635e51}
+.tag{pointer-events:none;position:absolute;top:11px;right:12px;color:var(--accent);font-size:11px}
+.controls{display:flex;align-items:center;position:absolute;right:4px;top:28%;border-radius:24px;color:var(--accent);height:34px}
+.chosen .controls{background:#ffffff}.chosen .art svg{width:calc(100% - 83px);min-width:36px}.chosen .controls button{width:35px}
+.controls button{width:40px;font-size:17px;display:grid;place-items:center}
+.controls button:before{content:attr(data-sign);border:1px solid #35482b80;border-radius:50%;line-height:27px;width:27px}
+.controls output{min-width:14px;text-align:center;font-weight:600}
+.controls output:empty{display:none}
+#checkout{margin-top:17px}
+#checkout:disabled{background:#e5e2d5;color:#696855;opacity:1}
+.note{color:#655e51}
+@media(max-width:360px),(max-height:695px){main{padding-inline:13px;--scene:250px}h1{font-size:25px}.voice{margin:10px 0 12px;padding:9px;gap:8px}.item{padding:5px 9px 10px}.item strong{font-size:15px}#items{gap:9px}.wave:after{margin-left:3px}#checkout{margin-top:12px}.controls{top:24%;right:3px}.tag{top:8px;right:10px}.chosen .controls button{width:32px}}
+select { color:var(--ink); padding:5px; border-bottom:1px solid #8393ad }
+option { color:#222 }
+#list { list-style:none; margin:10px 0; padding:0 }
+#list li { padding:9px 0; border-bottom:1px solid #48453233 }
+#review .action { margin-top:22px }
+#done { text-align:center }
+#done p { margin:20px 0 }
+#done .action { margin-top:28px }
+#progress { display:flex; gap:6px; margin:35px 0 14px }
+#progress i { height:4px; border-radius:5px; flex:1; background:#ddd5c4 }
+#progress i.on { background:var(--accent) }
+</style></head>
+<body><main>
+<header><b>亚朵 · 洗漱锦囊</b><span>1208 房 · 演示</span></header>
+<section id="choose">
+  <h1>洗去一天的疲惫</h1><p class="intro">洁面或卸妆，选好就送到房间</p>
+  <button class="voice" id="voice" aria-haspopup="dialog">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><rect x="9" y="2" width="6" height="13" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v4M9 22h6"/></svg>
+    <span>语音联系前台<small>说出需要的物品和送达方式</small></span>
+    <span class="wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
+  </button>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><filter id="ink"><feTurbulence type="fractalNoise" baseFrequency=".18" numOctaves="3" result="noise"/><feDisplacementMap in="SourceGraphic" in2="noise" scale="2.4" xChannelSelector="R" yChannelSelector="G"/></filter></defs></svg>
+  <div id="items"></div>
+  <button class="action" id="checkout" disabled>请选择物品</button>
+  <p class="note">仅供演示，不会实际下单或扣费。</p>
+</section>
+<section id="done" hidden aria-live="polite">
+  <h1 id="status"></h1><p id="summary"></p>
+  <div id="progress" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+  <p id="delivery"></p><button class="action" id="again">再体验一次</button>
+</section>
+<dialog id="speech">
+  <h2>说给前台听</h2>
+  <p>模拟语音示例</p>
+  <p>“帮我送一套洁面用品和一份卸妆膏吧。放门口就好，不用敲门。”</p>
+  <p class="note">本次使用示例语音文本，不会开启麦克风或拨打电话。</p>
+  <button class="action" id="useVoice">查看识别结果</button>
+  <form method="dialog"><button class="cancel">返回</button></form>
+</dialog>
+<dialog id="review">
+  <h2>送到 1208 房</h2><ul id="list"></ul>
+  <label class="row">配送方式<select id="preference"><option>敲门送达</option><option>放在门口，请勿敲门</option></select></label>
+  <button class="action" id="send">模拟提交</button>
+  <form method="dialog"><button class="cancel">修改物品</button></form>
+</dialog>
+<script>
+const get = id => document.getElementById(id);
+const offers = [
+  ["清爽洗个脸","POLA 洗面奶＋洗脸巾","",
+  "M18 16 L78 12 L67 97 L32 100 Z M21 24 L76 20 M34 100 L35 115 Q49 119 66 114 L65 98 M35 56 Q49 52 61 55 M39 65 L55 64 M79 64 L144 57 Q158 64 151 79 L85 87 Q74 88 79 64 M85 87 Q75 95 84 112 L150 104 Q159 95 151 79 M90 71 L138 66 M92 97 L141 91 M99 28 Q109 27 111 16 Q113 26 123 28 Q112 31 111 41 Q109 31 99 28 M134 36 L134 49 M128 43 L140 42"],
+  ["放心卸全妆","且初卸妆膏","",
+  "M23 62 C21 42 131 39 136 59 L133 99 C129 120 29 121 25 103 Z M24 64 C32 80 127 81 136 59 M26 79 Q80 94 134 76 M58 97 Q80 102 104 96 M33 33 Q25 17 42 16 L130 25 Q145 29 130 33 L60 30 Q46 43 33 33 Z M140 11 L140 21 M135 16 L145 16"]
+];
+let counts = offers.map(()=>0);
+let timer;
+function update() {
+  const total = counts.reduce((sum,n) => sum+n,0);
+  get("checkout").disabled = !total;
+  get("checkout").textContent = total ? "送到房间 · 已选 " + total + " 件" : "请选择物品";
+  for (const [i,item] of Array.from(get("items").children).entries()) {
+    item.classList.toggle("chosen", counts[i]>0);
+    item.querySelector("output").textContent = counts[i] || "";
+    const [minus,plus] = item.querySelectorAll(".controls button");
+    minus.hidden = !counts[i];
+    plus.disabled = counts[i] >= 3;
+  }
+}
+offers.forEach(([title,product,tag,path],i) => {
+  const item = document.createElement("div");
+  item.className = "item";
+  item.innerHTML = `<div class="picture"><button class="art" aria-label="选择${title}">
+    <svg viewBox="0 0 166 133" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" filter="url(#ink)"><path stroke-width="3.2" d="${path}"/><path opacity=".48" transform="translate(1 -1)" d="${path}"/></g></svg></button>
+    ${tag ? '<span class="tag">'+tag+'</span>' : ''}
+    <div class="controls"><button data-sign="−" aria-label="减少${title}"></button><output></output><button data-sign="＋" aria-label="添加${title}"></button></div></div>
+    <strong>${title}</strong><small>${product}</small>`;
+  item.querySelector(".art").onclick = () => item.querySelector(".controls button:last-child").click();
+  const [minus,plus] = item.querySelectorAll(".controls button");
+  minus.onclick = () => { counts[i]--; update(); };
+  plus.onclick = () => { counts[i]++; update(); };
+  get("items").append(item);
+});
+function selected() {
+  return offers.map(([title,product,tag],i) => counts[i] ? product+(tag?"（"+tag+"）":"")+" × "+counts[i] : "").filter(Boolean);
+}
+function review() {
+  get("list").replaceChildren(...selected().map(text => {
+    const row = document.createElement("li");
+    row.textContent = text;
+    return row;
+  }));
+  get("review").showModal();
+}
+get("checkout").onclick = review;
+get("voice").onclick = () => get("speech").showModal();
+get("useVoice").onclick = () => {
+  get("speech").close();
+  counts[0] = Math.max(1,counts[0]); counts[1] = Math.max(1,counts[1]);
+  get("preference").selectedIndex = 1;
+  update();
+  review();
+};
+get("send").onclick = () => {
+  get("review").close();
+  get("choose").hidden = true;
+  get("done").hidden = false;
+  get("summary").textContent = selected().join("、");
+  get("delivery").textContent = "模拟配送 · "+get("preference").value;
+  const states = ["已收到你的需求","正在准备锦囊","正在送往房间","锦囊已送达"];
+  let stage = 0;
+  function advance() {
+    get("status").textContent = states[stage];
+    get("progress").querySelectorAll("i").forEach((bar,i) => bar.classList.toggle("on",i<=stage));
+    if (++stage < states.length) timer = setTimeout(advance,1800);
+  }
+  advance();
+};
+get("again").onclick = () => {
+  clearTimeout(timer);
+  counts.fill(0);
+  get("preference").selectedIndex = 0;
+  get("done").hidden = true;
+  get("choose").hidden = false;
+  update();
+};
+update();
+</script></main></body></html>
