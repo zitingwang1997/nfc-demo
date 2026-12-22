@@ -5,60 +5,89 @@
 <meta name="robots" content="noindex,nofollow"><title>亚朵 · 新年有朵好事</title>
 <link rel="stylesheet" href="common.css">
 <style>
-:root { --bg:#fff4df; --sheet:#fff8ea; --ink:#862115; --accent:#ac2317; --button:#fff1bf }
-body { background:radial-gradient(ellipse at 50% 34%,#fffdf4 8%,#fff0d9 55%,#f3d0a1 120%); min-height:100svh }
-main { text-align:center }
-header { color:#8e3923 }
-h1 { font:700 clamp(31px,9vw,41px)/1.4 "Songti SC","STSong",serif; letter-spacing:.08em; margin:26px 0 6px }
-#intro { color:#955032; font-size:14px }
-.stage { position:relative; isolation:isolate; height:clamp(272px,42svh,380px); display:grid; place-items:center; margin:8px auto }
-.stage::before {
-  content:""; position:absolute; z-index:-1; width:min(100%,32svh,310px); aspect-ratio:1;
-  border-radius:50%; background:linear-gradient(#f4c68877,#ffd6a133);
-  outline:1px solid #cd883c68; outline-offset:8px;
-}
-.stage::after { content:"✦"; position:absolute; top:18%; left:10%; color:#c18c47; font-size:24px; text-shadow:240px 120px #c18c47,210px -9px #d19a4d,10px 160px #e4b574; z-index:-1 }
-#pouch { width:208px; height:252px; position:relative; transform-origin:center 15%; animation:sway 4.6s ease-in-out infinite alternate; filter:drop-shadow(0 14px 9px #79250938) }
-@keyframes sway { from {transform:rotate(-4deg)} to {transform:rotate(4deg)} }
-.silk {
-  position:absolute; top:65px; left:6px; width:196px; height:161px;
-  border-radius:40% 40% 49% 49% / 62% 62% 35% 35%;
-  background:repeating-radial-gradient(ellipse at top,#ffd27612 0 1px,transparent 1px 6px),
-    radial-gradient(ellipse at 44% 42%,#e34425 4%,#c1170d 50%,#850f0b 76%,#d53c16);
-  box-shadow:inset 0 -5px 9px #600c07, inset 5px 6px 14px #ffb175;
-}
-.frill { position:absolute; width:133px; height:62px; left:37px; top:16px; border-radius:46% 46% 36% 36%;
-  background:repeating-linear-gradient(100deg,#a00f0b,#ed4925 11px,#a6190a 23px,#7a0906 27px);
-  border-top:4px solid #f6ba63; clip-path:polygon(0 0,100% 0,80% 100%,20% 100%) }
-.cord { position:absolute; top:62px; left:46px; width:116px; height:14px; border-radius:50%;
-  background:linear-gradient(#a3541e,#ffe3a6,#ca7d2c,#ffda77,#933b12); box-shadow:0 4px 5px #6a1109 }
-.seal { position:absolute; top:96px; left:58px; width:92px; height:92px; font:700 61px/88px "Kaiti SC",STKaiti,serif; color:#ffe4a3; border:3px double #f0be6f; outline:1px solid #ffc87799; outline-offset:5px; border-radius:50%; text-shadow:0 3px 3px #701000 }
-.tassel { position:absolute; width:20px; height:60px; right:8px; top:114px; background:repeating-linear-gradient(90deg,#c37419,#ffe59a 3px,#d0882b 5px); border-radius:60% 60% 10% 10%; transform:rotate(-12deg) }
-.tassel::before { content:""; position:absolute; width:49px; height:54px; right:5px; top:-55px; border-right:4px solid #efb351; border-top:4px solid #efb351; border-radius:0 100% 0 0 }
-.tassel::after { content:""; position:absolute; width:19px; height:19px; top:-9px; left:1px; border-radius:50%; background:radial-gradient(circle at 30% 25%,#fff2b9,#d9983a 55%,#894112) }
-#reward { width:76%; padding:28px 10px; background:linear-gradient(#fffdf3,#ffe7b7); border:1px solid #ddb276; outline:1px solid #dfbc83; outline-offset:-8px; border-radius:22px; box-shadow:0 18px 38px #952b1024; animation:up .45s ease-out }
-#points { font:600 72px/1.25 Georgia,serif; display:block; color:#bd2411 }
-#reward small { font-size:14px }
-.action { border-radius:30px; background:linear-gradient(105deg,#a51910,#ce361e); box-shadow:0 8px 19px #ac231720 }
-#secondary { margin-top:6px; text-decoration:underline; text-underline-offset:4px }
-dialog { text-align:left }
+:root{--bg:#f6efe4;--sheet:#fffaf2;--ink:#592720;--accent:#8d2425;--button:#fff3de}
+body{background:radial-gradient(ellipse at 50% 42%,#fffdf6,#f6efe4 65%,#ede1d1)}
+main{text-align:center;min-height:100svh;display:flex;flex-direction:column;align-items:center;padding-inline:24px}
+header{width:100%;font-size:12px;color:#866c58}
+header b{color:#70272a}
+h1,#reward b,#fruit strong{font-family:"Songti SC",STSong,serif}
+h1{font-size:clamp(29px,8.7vw,39px);letter-spacing:.09em;margin:clamp(6px,3svh,32px) 0 10px;font-weight:600}
+#intro{color:#806652;font-size:14px;letter-spacing:.03em}
+.stage{position:relative;display:grid;place-items:center;width:100%;height:clamp(252px,48svh,450px);margin:auto 0}
+.stage:before{content:"";position:absolute;width:min(87%,37svh);aspect-ratio:1;border-radius:100%;background:linear-gradient(#ead6b677,#f0d8ad11);border:1px solid #d4b58a77}
+#pouch{position:absolute;inset:0;width:100%;height:100%}#pouch svg{pointer-events:none;animation:sway 4s ease-in-out infinite alternate;transform-origin:50% 8%}
+@keyframes sway{from{transform:rotate(-2deg)}to{transform:rotate(2deg)}}
+#pouch svg{width:100%;height:100%;overflow:visible}
+#reward{position:relative;background:#fffcf4;border:1px solid #dec7a0;outline:1px solid #e9d8bc;outline-offset:-8px;border-radius:6px;box-shadow:0 16px 32px #6f362319;width:86%;padding:clamp(22px,4svh,44px) 6px;animation:up .45s ease-out}
+#reward b{letter-spacing:.15em;font-size:18px}
+#points{display:block;font:normal clamp(64px,11svh,96px)/1.15 Georgia,serif;color:var(--accent);margin:10px 0}
+#fruit svg{display:block;width:100%;height:clamp(92px,17svh,155px);margin:6px 0}
+#fruit strong{font-size:22px;display:block}
+#fruit p{font-size:13px;color:#886e53;margin-top:8px}
+.action{border-radius:30px;letter-spacing:.08em}
+#primary{max-width:330px}
+#secondary{margin-top:4px}
+.note{color:#785d49;margin:14px 0 5px}
+dialog{text-align:left}
+@media(max-height:650px){header{margin-bottom:6px}h1{margin-top:2px}.note{margin-top:7px}main{padding-bottom:10px}}
 </style></head>
 <body><main>
 <header><b>亚朵</b><span>春节限定 · 演示</span></header>
 <h1 id="title">新年有朵好事</h1>
-<p id="intro">拆开锦囊，收下新年的第一份好运</p>
+<p id="intro">拆开福袋，收下新年的第一份好运</p>
 <div class="stage">
-  <button id="pouch" aria-label="拆开福袋">
-    <span class="frill"></span><span class="silk"></span><span class="cord"></span>
-    <span class="seal">福</span><span class="tassel"></span>
-  </button>
-  <div id="reward" aria-live="polite" hidden>
-    <b id="label">好运锦囊</b><strong id="points">100</strong><small>亚朵积分</small>
-  </div>
-</div>
-<button id="primary" class="action">拆开新年锦囊</button>
+<button id="pouch" aria-label="拆开福袋">
+<svg viewBox="0 0 340 400" aria-hidden="true">
+<defs>
+<linearGradient id="silk" x2="1" y2=".25"><stop stop-color="#67121c"/><stop offset=".14" stop-color="#a4292a"/><stop offset=".36" stop-color="#bd3730"/><stop offset=".78" stop-color="#961c23"/><stop offset="1" stop-color="#5e111b"/></linearGradient>
+<linearGradient id="gold"><stop stop-color="#bc854c"/><stop offset=".45" stop-color="#ffdfa1"/><stop offset="1" stop-color="#c2884c"/></linearGradient>
+<pattern id="weave" width="7" height="7" patternUnits="userSpaceOnUse"><path d="M0 0L7 7M7 0L0 7" stroke="#f5b677" stroke-width=".45" opacity=".25"/></pattern>
+<path id="bag" d="M105 87 Q170 78 235 87 C239 122 293 171 282 267 Q274 325 170 346 Q66 325 58 267 C47 171 101 122 105 87Z"/>
+<g id="bud" fill="#f2cc8d"><ellipse cy="-6" rx="4.2" ry="5" id="petal"/><use href="#petal" transform="rotate(72)"/><use href="#petal" transform="rotate(144)"/><use href="#petal" transform="rotate(216)"/><use href="#petal" transform="rotate(288)"/><circle r="2.5" fill="#a63028"/></g>
+<g id="twig">
+<path d="M0 0Q34 -13 54 -52L83 -80M37 -27L47 -74L39 -90M47 -74L61 -92M58 -56L87 -60L102 -71M26 -17L59 -19L91 -36" stroke="#e6b778" stroke-width="1.7" fill="none"/>
+<use href="#bud" x="44" y="-74"/><use href="#bud" x="66" y="-63"/><use href="#bud" x="75" y="-28"/><use href="#bud" x="39" y="-33"/>
+<circle cx="102" cy="-71" r="4" fill="#f3cd8c"/><circle cx="61" cy="-92" r="4" fill="#ecbf82"/>
+</g>
+<filter id="shadow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="11"/></filter>
+</defs>
+<ellipse cx="170" cy="360" rx="86" ry="8" fill="#70331a" opacity=".27" filter="url(#shadow)"/>
+<path d="M106 92L82 44Q98 24 123 37Q143 18 170 33Q197 18 217 37Q242 24 258 44L234 92Z" fill="url(#silk)" stroke="#ce9654" stroke-width="2"/>
+<path d="M111 34L139 88L126 33M150 29L163 90L169 32M201 29L188 91L218 37M244 34L215 92L232 34" fill="#5d1019" opacity=".48"/>
+<use href="#bag" fill="url(#silk)"/><use href="#bag" fill="url(#weave)"/>
+<path d="M119 94Q88 147 80 189Q102 129 134 98M159 96L145 148L173 96M225 96Q257 164 250 182L209 97" fill="#550a17" opacity=".26"/>
+<use href="#bag" transform="translate(8.5 4) scale(.95 .96)" fill="none" stroke="url(#gold)" stroke-width="1.4"/>
+<use href="#twig" transform="translate(262 293) scale(-.77 .77) rotate(-13)"/>
+<use href="#twig" transform="translate(80 240) scale(.55 .55) rotate(-22)"/>
+<g fill="none" stroke="url(#gold)"><circle cx="170" cy="202" r="47"/><circle cx="170" cy="202" r="43" stroke-dasharray="1 3"/>
+<path d="M94 85Q170 96 246 85M96 92Q170 104 244 92" stroke-width="5"/>
+<path d="M170 92C74 8 60 135 170 92C280 135 266 8 170 92Q231 115 268 178" stroke-width="3.6"/>
+<path d="M170 92Q139 110 141 140" stroke-width="3"/>
+</g>
+<text x="170" y="220" fill="#f5d79d" font-family="Kaiti SC,STKaiti,serif" font-size="51" text-anchor="middle">福</text>
+<circle cx="170" cy="92" r="9" fill="url(#gold)"/>
+<g transform="translate(268 177) rotate(-9)"><path d="M-6 12L-11 89Q0 95 11 89L6 12" fill="url(#gold)"/><path d="M-3 17L-6 90M0 16V92M3 17L6 90" stroke="#996138" opacity=".6"/><circle r="9" fill="#507267" stroke="#ffdc99" stroke-width="2"/><rect x="-7" y="9" width="14" height="10" rx="3" fill="#b4412a"/></g>
+<text x="170" y="303" font-size="11" fill="#f1cf94" text-anchor="middle" letter-spacing="4">ATOUR</text>
+</svg></button>
+<div id="reward" aria-live="polite" hidden>
+<b id="label">好运锦囊</b>
+<div id="credit"><strong id="points">100</strong><small>亚朵积分</small></div>
+<div id="fruit" hidden>
+<svg viewBox="0 0 240 142" aria-hidden="true">
+<defs><radialGradient id="pear" cx=".35" cy=".23" r=".8"><stop stop-color="#f5da81"/><stop offset="1" stop-color="#bc8033"/></radialGradient><radialGradient id="apple" cx=".35" cy=".26" r=".8"><stop stop-color="#ed8260"/><stop offset="1" stop-color="#9e2423"/></radialGradient></defs>
+<ellipse cx="120" cy="125" rx="78" ry="6" fill="#ecdfca"/>
+<path d="M89 84Q68 75 86 50C101 30 95 19 113 20Q128 20 129 40C133 51 161 74 132 88Z" fill="url(#pear)"/>
+<path d="M113 24L118 7M76 63L70 39" stroke="#5f452b" stroke-width="3"/>
+<path d="M116 17Q97 -2 78 11Q96 27 116 17M74 50Q45 20 32 42Q51 56 74 50" fill="#506842"/>
+<path d="M76 56C31 38 31 101 71 109Q100 116 109 78Q110 44 76 56" fill="url(#apple)"/>
+<circle cx="159" cy="70" r="39" fill="#e78b32"/><path d="M157 36Q177 1 211 26Q191 46 157 36" fill="#355849"/>
+<path d="M28 82Q120 99 212 82Q198 124 120 126Q42 124 28 82" fill="#c2cdc1" stroke="#8f9a82"/><path d="M37 90Q120 105 203 90" stroke="#fffbeb" fill="none" stroke-width="3"/>
+</svg>
+<strong>免费时令水果一份</strong><p id="saved"></p>
+</div></div></div>
+<button id="primary" class="action">拆开新年福袋</button>
 <button id="secondary" hidden>直接领取 100 积分</button>
-<p class="note">活动演示 · 积分为模拟奖励，不计入真实账户</p>
+<p class="note">仅供演示，不发放真实积分或实物</p>
 <dialog id="app">
   <h2>在亚朵 App 里膨胀</h2>
   <p>登录后，可将这份 100 积分的锦囊升级一次，最高可得 888 积分。</p>
@@ -88,7 +117,23 @@ function claimed(amount) {
   secondary.hidden = true;
   primary.disabled = false;
   primary.textContent = "再拆一次";
-  primary.onclick = () => location.reload();
+  primary.onclick = () => {
+    get("title").textContent = "新年，尝点甜";
+    get("intro").textContent = "第二份好礼，送给旅途中的你";
+    get("label").textContent = "亚朵锦囊";
+    get("credit").hidden = true;
+    get("fruit").hidden = false;
+    get("saved").textContent = "已领取 " + amount + " 积分";
+    get("reward").animate([{opacity:0,transform:"translateY(16px) scale(.94)"},{opacity:1,transform:"none"}],matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : 450);
+    primary.textContent = "领取水果锦囊";
+    primary.onclick = () => {
+      get("title").textContent = "两份好礼已收下";
+      get("intro").textContent = "愿新的一年，常有甜头";
+      get("saved").textContent = amount + " 积分和水果锦囊均已模拟领取";
+      primary.textContent = "重新体验";
+      primary.onclick = () => location.reload();
+    };
+  };
 }
 primary.onclick = opened;
 get("pouch").onclick = opened;
