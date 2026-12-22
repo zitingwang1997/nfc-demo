@@ -5,53 +5,59 @@
 <meta name="robots" content="noindex,nofollow"><title>亚朵 · 床头睡眠锦囊</title>
 <link rel="stylesheet" href="common.css">
 <style>
-:root { --bg:#f6f2e9; --sheet:#fffaf2; --ink:#252b26; --accent:#304521; --button:white }
-header {color:#606453;margin-bottom:12px}
-header b,h1 {color:var(--accent)}
-h1,.item strong {font-family:"Songti SC","STSong","Noto Serif CJK SC",serif;font-weight:700}
-.voice {display:flex;align-items:center;gap:12px;background:var(--accent);color:#fffaf0;width:100%;border-radius:16px;padding:13px 16px;margin:16px 0 20px;text-align:left;font-size:17px;font-weight:600}
-.voice svg {width:42px;height:42px;background:#f4efdc;color:var(--accent);border-radius:50%;padding:8px}
-.voice small {display:block;color:#ece8d8;font-size:12px;font-weight:400;margin-top:2px}
-.wave {margin-left:auto;display:flex;gap:3px;align-items:center;color:#e4d8ae}
-.wave i {height:10px;width:2px;background:currentColor;border-radius:5px}
+:root{--bg:#0b182c;--sheet:#172941;--ink:#f9f7f0;--accent:#f4dfb8;--button:#182439;color-scheme:dark}
+main{position:relative;isolation:isolate;--scene:clamp(232px,36svh,330px);padding-inline:18px}
+main:before{content:"";position:absolute;inset:0 0 auto;height:var(--scene);z-index:-1;background:linear-gradient(#08172dc9,transparent 28%,transparent 43%,#0b182c88 66%,var(--bg) 99%),url(sleep.jpg) 54% center/cover}
+header{position:absolute;top:max(18px,env(safe-area-inset-top));inset-inline:20px;color:#e2eaf5;font-size:12px}
+header b{font-size:14px;font-weight:500}
+#choose,#done{padding-top:calc(var(--scene) - max(19px,env(safe-area-inset-top)) - 82px)}
+h1{font-family:"Songti SC","STSong",serif;font-size:29px;letter-spacing:2px;text-shadow:0 2px 12px #061628}
+.intro{font-size:13px;color:#ccd9ea;margin-top:5px;letter-spacing:1px}
+.voice{display:flex;align-items:center;gap:12px;background:linear-gradient(105deg,#394d68,#233751);border:1px solid #9ab2cd66;color:var(--ink);width:100%;border-radius:17px;padding:12px 15px;margin:16px 0;text-align:left;font-size:17px;font-weight:600}
+.voice svg{width:42px;height:42px;background:var(--accent);color:var(--button);border-radius:50%;padding:9px}
+.voice small{display:block;color:#d2dcee;font-size:12px;font-weight:400;margin-top:2px}
+.wave{margin-left:auto;display:flex;gap:3px;align-items:center;color:var(--accent)}
+.wave i{height:10px;width:2px;background:currentColor;border-radius:5px}
 .wave i:nth-child(even){height:22px}
 .wave i:nth-child(3){height:32px}
-.wave:after {content:"›";font:25px Arial;margin-left:9px}
-#items {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 14px}
-.item {position:relative;--paper:#32363f;--line:#a0b4bb;color:#506770}
-.item:nth-child(n+3){--paper:#baab97;--line:#312d28;color:#795f42}
-.art {display:block;width:100%;height:clamp(115px,19svh,178px);border-radius:13px;background:var(--paper);color:var(--line);padding:7px 10px 16px}
-.art svg {height:100%;width:100%;display:block}
-.chosen .art {outline:2px solid var(--accent);outline-offset:2px}
-.item strong,.item small {display:block}
-.item strong {margin:7px 0 2px;font-size:clamp(18px,5vw,22px);line-height:1.3}
-.item small {font-size:13px;color:#504e46}
-.tag {pointer-events:none;position:absolute;top:9px;left:0;background:#9d3930;color:white;padding:2px 7px;border-radius:0 4px 4px 0;font-size:11px}
-.controls {display:flex;align-items:center;position:absolute;right:5px;bottom:5px;background:var(--bg);border-radius:24px;color:var(--accent);height:34px}
-.controls button {width:36px;font-size:21px}
-.controls button:before {content:attr(data-sign)}
-.controls output {min-width:14px;text-align:center;font-weight:600}
-.controls output:empty {display:none}
-.picture {position:relative}
-#checkout {margin-top:20px}
-#checkout:disabled {background:#e6e4d8;color:#656658;opacity:1}
-@media(max-width:360px),(max-height:695px){main{padding:12px 14px}header{margin-bottom:6px}h1{font-size:24px}.voice{margin:10px 0 14px;padding:10px;gap:8px}.item small{font-size:12px}#items{gap:12px 10px}.wave:after{margin-left:3px}#checkout{margin-top:14px}}
+.wave:after{content:"›";font:25px Arial;margin-left:9px}
+#items{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.item{position:relative;background:linear-gradient(140deg,#213550,#172942);border:1px solid #8299bc38;border-radius:17px;padding:10px 13px 13px}
+.item.chosen{border-color:var(--accent)}
+.art{display:block;width:100%;text-align:left;height:clamp(65px,9.5svh,84px);color:#b9d3f1}
+.item:nth-child(n+3) .art{color:#edd5b0}
+.art svg{height:100%;width:57%;display:block;margin-left:-4px}
+.art:after{content:"";position:absolute;inset:0}
+.item strong,.item small{display:block}
+.item strong{margin:3px 0;font-size:16px;line-height:1.35;font-weight:550}
+.item small{font-size:12px;color:#bdcbe1}
+.tag{pointer-events:none;position:absolute;top:11px;right:12px;color:var(--accent);font-size:11px}
+.controls{display:flex;align-items:center;position:absolute;right:7px;top:34px;border-radius:24px;color:var(--accent);height:34px}
+.chosen .controls{background:#112139}.chosen .art svg{width:calc(100% - 83px);min-width:36px}.chosen .controls button{width:35px}
+.controls button{width:40px;font-size:17px;display:grid;place-items:center}
+.controls button:before{content:attr(data-sign);border:1px solid #f4dfb878;border-radius:50%;line-height:27px;width:27px}
+.controls output{min-width:14px;text-align:center;font-weight:600}
+.controls output:empty{display:none}
+#checkout{margin-top:17px}
+#checkout:disabled{background:#22324a;color:#aabbd0;opacity:1}
+.note{color:#b4c6dc}
+@media(max-width:360px),(max-height:695px){main{padding-inline:13px;--scene:212px}h1{font-size:25px}.voice{margin:10px 0 12px;padding:9px;gap:8px}.item{padding:5px 9px 10px}.item strong{font-size:15px}#items{gap:9px}.wave:after{margin-left:3px}#checkout{margin-top:12px}.controls{top:29px;right:3px}.tag{top:8px;right:10px}.chosen .controls button{width:32px}}
 select { color:var(--ink); padding:5px; border-bottom:1px solid #8393ad }
-option { color:#14233a }
+option { color:#fff }
 #list { list-style:none; margin:10px 0; padding:0 }
-#list li { padding:9px 0; border-bottom:1px solid #30303024 }
+#list li { padding:9px 0; border-bottom:1px solid #ffffff24 }
 #review .action { margin-top:22px }
-#done { padding-top:60px; text-align:center }
+#done { text-align:center }
 #done p { margin:20px 0 }
 #done .action { margin-top:28px }
 #progress { display:flex; gap:6px; margin:35px 0 14px }
-#progress i { height:4px; border-radius:5px; flex:1; background:#ddd9cd }
+#progress i { height:4px; border-radius:5px; flex:1; background:#334769 }
 #progress i.on { background:var(--accent) }
 </style></head>
 <body><main>
 <header><b>亚朵 · 睡眠锦囊</b><span>1208 房 · 演示</span></header>
 <section id="choose">
-  <h1>今晚，睡个好觉</h1>
+  <h1>今晚，睡个好觉</h1><p class="intro">挑一份晚安锦囊，送到你的房间</p>
   <button class="voice" id="voice" aria-haspopup="dialog">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><rect x="9" y="2" width="6" height="13" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v4M9 22h6"/></svg>
     <span>语音联系前台<small>说出需要的物品和送达方式</small></span>
@@ -111,7 +117,7 @@ offers.forEach(([title,product,tag,path],i) => {
   const item = document.createElement("div");
   item.className = "item";
   item.innerHTML = `<div class="picture"><button class="art" aria-label="选择${title}">
-    <svg viewBox="0 0 166 133" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" filter="url(#ink)"><path stroke-width="2.5" d="${path}"/><path opacity=".48" transform="translate(1 -1)" d="${path}"/></g></svg></button>
+    <svg viewBox="0 0 166 133" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" filter="url(#ink)"><path stroke-width="3.2" d="${path}"/><path opacity=".48" transform="translate(1 -1)" d="${path}"/></g></svg></button>
     ${tag ? '<span class="tag">'+tag+'</span>' : ''}
     <div class="controls"><button data-sign="−" aria-label="减少${title}"></button><output></output><button data-sign="＋" aria-label="添加${title}"></button></div></div>
     <strong>${title}</strong><small>${product}</small>`;
