@@ -7,8 +7,7 @@
 <style>
 :root{--bg:#f8f4ea;--sheet:#fffaf2;--ink:#282e23;--accent:#35482b;--button:#fffaf1;color-scheme:light}
 main{position:relative;isolation:isolate;--scene:clamp(285px,45svh,410px);padding-inline:18px}
-/* Photo via Unsplash, nn0x3mlbcEU */
-main:before{content:"";position:absolute;inset:0 0 auto;height:calc(var(--scene) - 46px);z-index:-1;background:linear-gradient(#24180de0,transparent 25%,transparent 71%,#f8f4ead9 89%,var(--bg) 100%),url(vanity.jpg) center bottom/cover}
+main:before{content:"";position:absolute;inset:0 0 auto;height:calc(var(--scene) - 46px);z-index:-1;background:linear-gradient(#24180de0,transparent 25%,transparent 71%,#f8f4ead9 89%,var(--bg) 100%),url(atour-sink.jpg) 44% 42%/auto max(106%, min(77vw,365px))}
 header{position:absolute;top:max(18px,env(safe-area-inset-top));inset-inline:20px;color:#fffaf0;font-size:12px}
 header b{font-size:14px;font-weight:500}
 #choose,#done{padding-top:calc(var(--scene) - max(19px,env(safe-area-inset-top)) - 82px)}
@@ -25,7 +24,7 @@ h1{font-family:"Songti SC","STSong",serif;font-size:29px;letter-spacing:2px;colo
 #items{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
 .item{position:relative;background:linear-gradient(140deg,#fffdf8,#f6ecdb);border:1px solid #dacdb6;border-radius:17px;padding:10px 13px 13px}
 .item.chosen{border-color:var(--accent)}
-.art{display:block;width:100%;text-align:left;height:clamp(78px,13svh,122px);color:#5a664a}
+.art{display:block;width:100%;text-align:left;height:clamp(66px,10svh,95px);color:#5a664a}
 .item:nth-child(2) .art{color:#8c6043}
 .art svg{height:100%;width:72%;display:block;margin-left:-4px}
 .art:after{content:"";position:absolute;inset:0}
@@ -43,6 +42,13 @@ h1{font-family:"Songti SC","STSong",serif;font-size:29px;letter-spacing:2px;colo
 #checkout:disabled{background:#e5e2d5;color:#696855;opacity:1}
 .note{color:#655e51}
 @media(max-width:360px),(max-height:695px){main{padding-inline:13px;--scene:250px}h1{font-size:25px}.voice{margin:10px 0 12px;padding:9px;gap:8px}.item{padding:5px 9px 10px}.item strong{font-size:15px}#items{gap:9px}.wave:after{margin-left:3px}#checkout{margin-top:12px}.controls{top:24%;right:3px}.tag{top:8px;right:10px}.chosen .controls button{width:32px}}
+.item:nth-child(3){grid-column:1/-1;display:grid;grid-template-columns:25% 1fr;align-items:center;column-gap:8px;padding:7px 12px}
+.item:nth-child(3) .picture{grid-row:1/3}
+.item:nth-child(3) .art{height:clamp(54px,8svh,73px);color:#647a70}
+.item:nth-child(3) .art svg{width:100%}
+.item:nth-child(3) strong{align-self:end}
+.item:nth-child(3) small{align-self:start}
+.item:nth-child(3) .controls{top:calc(50% - 17px)}
 select { color:var(--ink); padding:5px; border-bottom:1px solid #8393ad }
 option { color:#222 }
 #list { list-style:none; margin:10px 0; padding:0 }
@@ -58,7 +64,7 @@ option { color:#222 }
 <body><main>
 <header><b>亚朵 · 洗漱锦囊</b><span>1208 房 · 演示</span></header>
 <section id="choose">
-  <h1>洗去一天的疲惫</h1><p class="intro">洁面或卸妆，选好就送到房间</p>
+  <h1>洗去一天的疲惫</h1><p class="intro">洁面、卸妆、保湿，选好就送到房间</p>
   <button class="voice" id="voice" aria-haspopup="dialog">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><rect x="9" y="2" width="6" height="13" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v4M9 22h6"/></svg>
     <span>语音联系前台<small>说出需要的物品和送达方式</small></span>
@@ -94,7 +100,9 @@ const offers = [
   ["清爽洗个脸","POLA 洗面奶＋洗脸巾","",
   "M18 16 L78 12 L67 97 L32 100 Z M21 24 L76 20 M34 100 L35 115 Q49 119 66 114 L65 98 M35 56 Q49 52 61 55 M39 65 L55 64 M79 64 L144 57 Q158 64 151 79 L85 87 Q74 88 79 64 M85 87 Q75 95 84 112 L150 104 Q159 95 151 79 M90 71 L138 66 M92 97 L141 91 M99 28 Q109 27 111 16 Q113 26 123 28 Q112 31 111 41 Q109 31 99 28 M134 36 L134 49 M128 43 L140 42"],
   ["放心卸全妆","且初卸妆膏","",
-  "M23 62 C21 42 131 39 136 59 L133 99 C129 120 29 121 25 103 Z M24 64 C32 80 127 81 136 59 M26 79 Q80 94 134 76 M58 97 Q80 102 104 96 M33 33 Q25 17 42 16 L130 25 Q145 29 130 33 L60 30 Q46 43 33 33 Z M140 11 L140 21 M135 16 L145 16"]
+  "M23 62 C21 42 131 39 136 59 L133 99 C129 120 29 121 25 103 Z M24 64 C32 80 127 81 136 59 M26 79 Q80 94 134 76 M58 97 Q80 102 104 96 M33 33 Q25 17 42 16 L130 25 Q145 29 130 33 L60 30 Q46 43 33 33 Z M140 11 L140 21 M135 16 L145 16"],
+  ["洗后润一润","润肤乳","",
+  "M49 45 Q49 38 59 36 L60 26 L82 26 L83 36 Q96 39 96 48 L98 110 Q97 119 89 119 L57 120 Q48 120 48 111 Z M60 36 L83 36 M68 25 L68 15 L49 15 L39 21 L36 16 L48 9 L85 9 L85 15 L74 15 L74 25 M49 57 L95 56 M49 99 L97 98 M71 87 Q62 83 63 77 Q64 72 72 64 Q87 83 71 87 M108 106 C110 85 126 81 144 80 Q144 109 106 110 M104 118 Q111 103 131 92 M109 55 L116 68 M119 51 L124 59"]
 ];
 let counts = offers.map(()=>0);
 let timer;
