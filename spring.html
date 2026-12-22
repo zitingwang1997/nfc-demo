@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow"><title>亚朵 · 新年有朵好事</title>
+<link rel="stylesheet" href="common.css">
+<style>
+:root { --bg:#fff4df; --sheet:#fff8ea; --ink:#862115; --accent:#ac2317; --button:#fff1bf }
+body { background:radial-gradient(ellipse at 50% 34%,#fffdf4 8%,#fff0d9 55%,#f3d0a1 120%); min-height:100svh }
+main { text-align:center }
+header { color:#8e3923 }
+h1 { font:700 clamp(31px,9vw,41px)/1.4 "Songti SC","STSong",serif; letter-spacing:.08em; margin:26px 0 6px }
+#intro { color:#955032; font-size:14px }
+.stage { position:relative; isolation:isolate; height:clamp(272px,42svh,380px); display:grid; place-items:center; margin:8px auto }
+.stage::before {
+  content:""; position:absolute; z-index:-1; width:min(100%,32svh,310px); aspect-ratio:1;
+  border-radius:50%; background:linear-gradient(#f4c68877,#ffd6a133);
+  outline:1px solid #cd883c68; outline-offset:8px;
+}
+.stage::after { content:"✦"; position:absolute; top:18%; left:10%; color:#c18c47; font-size:24px; text-shadow:240px 120px #c18c47,210px -9px #d19a4d,10px 160px #e4b574; z-index:-1 }
+#pouch { width:208px; height:252px; position:relative; transform-origin:center 15%; animation:sway 4.6s ease-in-out infinite alternate; filter:drop-shadow(0 14px 9px #79250938) }
+@keyframes sway { from {transform:rotate(-4deg)} to {transform:rotate(4deg)} }
+.silk {
+  position:absolute; top:65px; left:6px; width:196px; height:161px;
+  border-radius:40% 40% 49% 49% / 62% 62% 35% 35%;
+  background:repeating-radial-gradient(ellipse at top,#ffd27612 0 1px,transparent 1px 6px),
+    radial-gradient(ellipse at 44% 42%,#e34425 4%,#c1170d 50%,#850f0b 76%,#d53c16);
+  box-shadow:inset 0 -5px 9px #600c07, inset 5px 6px 14px #ffb175;
+}
+.frill { position:absolute; width:133px; height:62px; left:37px; top:16px; border-radius:46% 46% 36% 36%;
+  background:repeating-linear-gradient(100deg,#a00f0b,#ed4925 11px,#a6190a 23px,#7a0906 27px);
+  border-top:4px solid #f6ba63; clip-path:polygon(0 0,100% 0,80% 100%,20% 100%) }
+.cord { position:absolute; top:62px; left:46px; width:116px; height:14px; border-radius:50%;
+  background:linear-gradient(#a3541e,#ffe3a6,#ca7d2c,#ffda77,#933b12); box-shadow:0 4px 5px #6a1109 }
+.seal { position:absolute; top:96px; left:58px; width:92px; height:92px; font:700 61px/88px "Kaiti SC",STKaiti,serif; color:#ffe4a3; border:3px double #f0be6f; outline:1px solid #ffc87799; outline-offset:5px; border-radius:50%; text-shadow:0 3px 3px #701000 }
+.tassel { position:absolute; width:20px; height:60px; right:8px; top:114px; background:repeating-linear-gradient(90deg,#c37419,#ffe59a 3px,#d0882b 5px); border-radius:60% 60% 10% 10%; transform:rotate(-12deg) }
+.tassel::before { content:""; position:absolute; width:49px; height:54px; right:5px; top:-55px; border-right:4px solid #efb351; border-top:4px solid #efb351; border-radius:0 100% 0 0 }
+.tassel::after { content:""; position:absolute; width:19px; height:19px; top:-9px; left:1px; border-radius:50%; background:radial-gradient(circle at 30% 25%,#fff2b9,#d9983a 55%,#894112) }
+#reward { width:76%; padding:28px 10px; background:linear-gradient(#fffdf3,#ffe7b7); border:1px solid #ddb276; outline:1px solid #dfbc83; outline-offset:-8px; border-radius:22px; box-shadow:0 18px 38px #952b1024; animation:up .45s ease-out }
+#points { font:600 72px/1.25 Georgia,serif; display:block; color:#bd2411 }
+#reward small { font-size:14px }
+.action { border-radius:30px; background:linear-gradient(105deg,#a51910,#ce361e); box-shadow:0 8px 19px #ac231720 }
+#secondary { margin-top:6px; text-decoration:underline; text-underline-offset:4px }
+dialog { text-align:left }
+</style></head>
+<body><main>
+<header><b>亚朵</b><span>春节限定 · 演示</span></header>
+<h1 id="title">新年有朵好事</h1>
+<p id="intro">拆开锦囊，收下新年的第一份好运</p>
+<div class="stage">
+  <button id="pouch" aria-label="拆开福袋">
+    <span class="frill"></span><span class="silk"></span><span class="cord"></span>
+    <span class="seal">福</span><span class="tassel"></span>
+  </button>
+  <div id="reward" aria-live="polite" hidden>
+    <b id="label">好运锦囊</b><strong id="points">100</strong><small>亚朵积分</small>
+  </div>
+</div>
+<button id="primary" class="action">拆开新年锦囊</button>
+<button id="secondary" hidden>直接领取 100 积分</button>
+<p class="note">活动演示 · 积分为模拟奖励，不计入真实账户</p>
+<dialog id="app">
+  <h2>在亚朵 App 里膨胀</h2>
+  <p>登录后，可将这份 100 积分的锦囊升级一次，最高可得 888 积分。</p>
+  <p>本次模拟进入 App，无需下载或登录。</p>
+  <button class="action" id="boost">模拟进入 App，立即膨胀</button>
+  <form method="dialog"><button class="cancel">返回锦囊</button></form>
+</dialog>
+<script>
+const get = id => document.getElementById(id);
+const primary = get("primary");
+const secondary = get("secondary");
+function opened() {
+  get("pouch").hidden = true;
+  get("reward").hidden = false;
+  get("title").textContent = "收下这份好运";
+  get("intro").textContent = "去亚朵 App 膨胀，最高可得 888 积分";
+  primary.textContent = "去亚朵 App 膨胀";
+  primary.onclick = () => get("app").showModal();
+  secondary.hidden = false;
+  primary.focus({preventScroll:true});
+}
+function claimed(amount) {
+  get("title").textContent = "新年好礼已领取";
+  get("intro").textContent = "愿你新的一年，常有好事发生";
+  get("points").textContent = amount;
+  get("label").textContent = amount === 100 ? "模拟领取成功" : "模拟膨胀成功";
+  secondary.hidden = true;
+  primary.disabled = false;
+  primary.textContent = "再拆一次";
+  primary.onclick = () => location.reload();
+}
+primary.onclick = opened;
+get("pouch").onclick = opened;
+secondary.onclick = () => claimed(100);
+get("boost").onclick = () => {
+  get("app").close();
+  primary.disabled = true;
+  secondary.hidden = true;
+  primary.textContent = "好运膨胀中…";
+  get("title").textContent = "亚朵 App";
+  get("intro").textContent = "春节限定锦囊 · 模拟体验";
+  const start = performance.now();
+  function tick(now) {
+    const progress = Math.min(1,(now-start)/1250);
+    get("points").textContent = Math.round(100+788*progress);
+    if (progress < 1) requestAnimationFrame(tick);
+    else claimed(888);
+  }
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) claimed(888);
+  else requestAnimationFrame(tick);
+};
+</script></main></body></html>

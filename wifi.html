@@ -1,0 +1,590 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#faf8f5">
+<meta name="robots" content="noindex,nofollow"><title>亚朵 · 酒店 Wi-Fi</title>
+<style>
+:root {
+  color-scheme: light;
+  --paper: #faf8f5;
+  --white: #fffefa;
+  --cream: #f2eee3;
+  --green: #2d4318;
+  --ink: #252921;
+  --muted: #5b6154;
+  --line: #e3dfd4;
+  font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
+  background: var(--paper);
+  color: var(--ink);
+}
+*, *::before, *::after { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { margin: 0; min-width: 280px; }
+button, input { font: inherit; }
+button { cursor: pointer; }
+a { color: inherit; }
+:focus-visible { outline: 3px solid #7c945e; outline-offset: 3px; }
+main {
+  width: min(100%, 480px);
+  min-height: 100svh;
+  margin: auto;
+  padding: max(env(safe-area-inset-top), 18px) 22px max(env(safe-area-inset-bottom), 24px);
+}
+header { display: flex; align-items: center; gap: 10px; min-height: 37px; }
+.brand { font-size: 21px; font-weight: 780; color: var(--green); letter-spacing: .1em; }
+.channel { border-inline-start: 1px solid #d9d6cb; padding-inline-start: 10px; color: var(--muted); font-size: 13px; }
+.auth-hero {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  margin: 19px 0 17px;
+  min-height: 178px;
+  padding: 28px 21px;
+  border: 1px solid #dedfcb;
+  border-radius: 24px;
+  background: linear-gradient(135deg,#f4f2e9 13%,#e5e8d7);
+}
+.auth-hero p { margin: 12px 0 0; font-size: 13px; color: var(--muted); }
+h1 { font-size: clamp(23px, 6vw, 30px); line-height: 1.25; letter-spacing: -.025em; margin: 8px 0 0; }
+.network { font-family: "Avenir Next", -apple-system, sans-serif; font-size: 13px; font-weight: 650; color: var(--green); }
+.signal {
+  position: absolute;
+  z-index: -1;
+  width: 176px;
+  height: 176px;
+  right: -22px;
+  bottom: -61px;
+  border-radius: 50%;
+  background: radial-gradient(circle,#bfcdab,#d9e1cb 51%,#f6f5ed 75%);
+  box-shadow: 0 0 0 13px #fafcf585, 0 0 0 29px #d4ddc393, 0 0 0 45px #f9fbf380;
+}
+.signal i { position: absolute; top: 44px; left: 50px; border: 2px solid transparent; border-top-color: #486337; width: 76px; height: 76px; border-radius: 50%; }
+.signal i:nth-child(2) { top: 55px; left: 62px; width: 52px; height: 52px; }
+.signal i:nth-child(3) { top: 65px; left: 74px; width: 28px; height: 28px; }
+.signal::after { content: ""; position: absolute; top: 74px; left: 85px; width: 6px; height: 6px; border-radius: 50%; background: #486337; }
+.card { background: var(--white); border: 1px solid var(--line); border-radius: 19px; }
+form.card { padding: 20px 17px 16px; }
+.field-label { display: block; font-size: 13px; color: var(--muted); margin: 0 0 7px; }
+.number { margin: 0 0 16px; font-size: 16px; font-weight: 650; letter-spacing: .025em; }
+.code-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 8px; }
+#auth input {
+  width: 100%;
+  min-height: 46px;
+  border: 1px solid #cbcdbf;
+  border-radius: 10px;
+  padding: 0 10px;
+  background: #fcfbf7;
+  color: var(--ink);
+  font-size: 16px;
+}
+.code-row button {
+  min-height: 46px;
+  padding: 0 11px;
+  background: #edf1e6;
+  color: var(--green);
+  border: 1px solid #dbe2d0;
+  border-radius: 10px;
+  font-size: 12px;
+  font-weight: 650;
+}
+.feedback { margin: 9px 0 13px; min-height: 18px; color: var(--muted); font-size: 12px; line-height: 1.55; }
+.feedback.error { color: #963414; }
+.primary, .secondary {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 47px;
+  border-radius: 11px;
+  font-size: 15px;
+  font-weight: 660;
+  text-decoration: none;
+  padding: 8px 13px;
+}
+.primary { background: var(--green); color: #fff; border: 1px solid var(--green); }
+form .primary { width: 100%; }
+.secondary { background: transparent; color: var(--green); border: 1px solid #a6ad9b; }
+footer { margin-top: 17px; text-align: center; color: var(--muted); font-size: 11px; line-height: 1.55; }
+.connected { padding: 14px 1px 16px; display: flex; flex-wrap: wrap; gap: 5px 10px; align-items: center; }
+.connected h1 { font-size: 20px; margin: 0; }
+.check-circle {
+  display: inline-grid;
+  place-items: center;
+  width: 22px; height: 22px;
+  border-radius: 100%;
+  background: #e8eddf;
+  color: var(--green);
+  font-size: 14px;
+  font-weight: 750;
+}
+.connected .network { margin-left: auto; }
+#stay h2 { margin: 0; font-size: 18px; color: var(--green); }
+.cast {
+  padding: 21px 18px;
+  border-radius: 17px;
+  background: linear-gradient(90deg, #102e26ed, #122f28a8 38%, transparent 77%),
+              url("5831.jpg") center 66% / cover;
+  color: white;
+}
+#stay .cast h2 { font-size: 23px; color: inherit; }
+.cast p { font-size: 13px; margin: 5px 0 18px; }
+.cast button {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  min-height: 40px;
+  padding: 0 16px;
+  border: 0;
+  border-radius: 22px;
+  background: var(--white);
+  color: var(--green);
+  font-size: 14px;
+  font-weight: 650;
+}
+.screen {
+  position: relative;
+  width: 17px;
+  height: 12px;
+  border: 1.5px solid;
+  border-radius: 2px;
+}
+.screen::after {
+  content: "";
+  position: absolute;
+  left: 2px;
+  bottom: -4px;
+  border: 5px solid transparent;
+  border-bottom-color: currentColor;
+  filter: drop-shadow(0 -1px white);
+}
+#supper {
+  background: linear-gradient(115deg, #f0e6ce, #faf2e1);
+  width: 100%;
+  margin-top: 12px;
+  padding: 14px;
+  border: 0;
+  border-radius: 14px;
+  display: flex;
+  gap: 13px;
+  align-items: center;
+  text-align: left;
+  color: #543e22;
+}
+.bowl {
+  width: 35px;
+  height: 17px;
+  margin: 12px 3px 0;
+  position: relative;
+  border-radius: 0 0 22px 22px;
+  background: linear-gradient(110deg,#835d2e,#c69751);
+}
+.bowl::after {
+  content: "";
+  position: absolute;
+  inset: -4px 0 auto;
+  height: 8px;
+  border: 2px solid #996f37;
+  border-radius: 100%;
+  background: #fff9e9;
+}
+.bowl::before {
+  content: "〰";
+  position: absolute;
+  left: 9px;
+  top: -22px;
+  transform: rotate(90deg);
+  font-size: 16px;
+  color: #916735;
+}
+#supper b { font-size: 16px; }
+#supper small { display: block; margin-top: 4px; font-size: 12px; }
+.arrow { margin-left: auto; font-size: 21px; font-weight: 350; }
+.service-heading { display: flex; align-items: center; justify-content: space-between; margin: 17px 0 8px; }
+#city { padding: 8px 0 8px 12px; background: none; border: none; color: var(--green); font-size: 13px; }
+.service-row { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 12px; }
+.tile {
+  text-align: left;
+  color: var(--ink);
+  background: var(--white);
+  border: 0;
+  border-radius: 13px;
+  overflow: hidden;
+  padding: 0 0 11px;
+  box-shadow: 0 2px 8px #342d1a0a;
+}
+.tile img { display: block; width: 100%; aspect-ratio: 1.82; object-fit: cover; }
+.tile b, .tile small { display: block; padding: 0 10px; }
+.tile b { font-size: 15px; margin: 9px 0 4px; }
+.tile b::after { content: "›"; float: right; font-weight: normal; color: #827f75; }
+.tile small { color: var(--muted); font-size: clamp(10px, 3vw, 12px); }
+.tile:active { transform: scale(.98); }
+.member {
+  background: radial-gradient(ellipse at top right,#526840,transparent 65%), #273e22;
+  padding: 19px 17px;
+  color: #f6e5bf;
+  margin-top: 20px;
+  border-radius: 16px;
+}
+#stay .member h2 { color: inherit; }
+.member p { margin: 9px 0 14px; font-size: 13px; color: #fffaf0; line-height: 1.7; }
+.member .secondary { min-height: 42px; font-size: 14px; background: #f2e5c8; border: none; }
+#details-photo { width: 100%; display: block; border-radius: 12px; margin-bottom: 18px; }
+.reset { margin-top: 4px; background: transparent; border: 0; min-height: 35px; padding: 4px 10px; color: var(--green); text-decoration: underline; text-underline-offset: 3px; }
+dialog {
+  position: fixed;
+  inset: auto 0 0;
+  width: min(100%, 480px);
+  max-width: 100%;
+  padding: 24px 22px max(env(safe-area-inset-bottom), 20px);
+  background: var(--white);
+  color: var(--ink);
+  border: 1px solid var(--line);
+  border-bottom: 0;
+  border-radius: 22px 22px 0 0;
+}
+dialog[open] { animation: sheet-in .23s ease-out both; }
+dialog::backdrop { background: #1b251962; }
+dialog h2 { margin: 0 0 11px; font-size: 21px; }
+dialog p { margin: 0 0 17px; line-height: 1.65; font-size: 14px; color: var(--muted); }
+dialog button { width: 100%; }
+#stay:not([hidden]) { animation: appear .25s ease-out both; }
+@keyframes appear { from { opacity: 0; transform: translateY(6px); } }
+@keyframes sheet-in { from { opacity: .4; transform: translateY(24px); } }
+@media (min-width: 600px) {
+  :root { background: #eeede6; }
+  main { background: var(--paper); border-inline: 1px solid var(--line); }
+}
+@media (max-width: 347px) {
+  main { padding-inline: 15px; }
+
+  .connected .network { margin-left: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; }
+}
+
+#language {
+  margin-left: auto;
+  color: var(--green);
+  padding: 10px 4px;
+  font-size: 14px;
+  font-weight: 600;
+  border: 0;
+  background: transparent;
+}
+.auth-hero p { max-width: 60%; line-height: 1.5; }
+.methods { display: grid; gap: 12px; }
+.method {
+  display: flex;
+  width: 100%;
+  align-items: center;
+  gap: 14px;
+  text-align: left;
+  min-height: 65px;
+  padding: 12px 18px;
+  border: 1px solid var(--line);
+  border-radius: 15px;
+  background: var(--white);
+  color: var(--green);
+  font-size: 16px;
+  font-weight: 620;
+}
+.method::after { content: "›"; margin-left: auto; font-size: 22px; font-weight: 400; }
+.method[aria-expanded="true"] { border-color: var(--green); }
+.method[aria-expanded="true"]::after { transform: rotate(90deg); }
+#wechat { color: white; background: var(--green); }
+.method small { display: block; margin-top: 3px; color: var(--muted); font-size: 12px; font-weight: 400; }
+.symbol { display: block; width: 22px; height: 22px; position: relative; flex: none; }
+.chat::before, .chat::after { content: ""; position: absolute; border-radius: 60% 60% 60% 15%; background: white; width: 18px; height: 15px; }
+.chat::after { right: -1px; bottom: 0; width: 16px; height: 14px; border: 1px solid var(--green); transform: scaleX(-1); }
+.phone { border: 1.6px solid; border-radius: 4px; width: 15px; margin-inline: 3.5px; }
+.phone::after { content: ""; position: absolute; bottom: 2px; left: 3px; right: 3px; border-bottom: 1.5px solid; }
+.keycard { height: 16px; border: 1.6px solid; border-radius: 3px; transform: rotate(-12deg); }
+.keycard::after { content: ""; position: absolute; inset: 3px 0 auto; border-top: 3px solid; }
+.methods form.card { margin-top: -6px; padding: 16px; }
+#room + label { margin-top: 14px; }
+#help { font-size: 13px; text-align: center; color: var(--muted); margin: 25px 0 8px; }
+#auth footer { margin-top: 8px; }
+:lang(en) .cast p { max-width: 70%; }
+:lang(en) .tile b { font-size: 14px; }
+:lang(en) .tile { align-self: stretch; display: flex; flex-direction: column; }
+:lang(en) .tile b { width: 100%; }
+:lang(en) .connected h1 { font-size: 18px; }
+:lang(en) .brand { font-size: 17px; }
+@media(max-width: 350px) {
+  .signal { right: -45px; bottom: -82px; }
+  .method { padding-inline: 12px; gap: 10px; }
+  .code-row input { padding-inline: 6px; }
+}
+</style>
+</head>
+<body>
+<main>
+  <header><span class="brand" data-en="ATOUR">亚朵</span>
+    <span class="channel" id="channel" data-en="Hotel Wi-Fi">酒店 Wi-Fi</span>
+    <button id="language" type="button" data-en="中文">English</button></header>
+
+  <section id="auth" aria-labelledby="auth-title">
+    <div class="auth-hero">
+      <div class="signal" aria-hidden="true"><i></i><i></i><i></i></div>
+      <span class="network">ATOUR Guest</span>
+      <h1 id="auth-title" tabindex="-1" data-en="Welcome to Atour">欢迎入住亚朵</h1>
+      <p data-en="Choose how to connect to Wi-Fi.">请选择上网验证方式</p>
+    </div>
+    <div class="methods">
+      <button id="wechat" class="method" type="button">
+        <span class="symbol chat" aria-hidden="true"></span>
+        <span data-en="Connect with WeChat">微信快捷上网</span>
+      </button>
+      <button class="method" type="button" aria-expanded="false" aria-controls="verify">
+        <span class="symbol phone" aria-hidden="true"></span>
+        <span data-en="SMS verification">手机验证码上网</span>
+      </button>
+      <form class="card" id="verify" autocomplete="off" hidden>
+        <span class="field-label" data-en="Demo phone number">演示手机号</span>
+        <p class="number">138&nbsp;••••&nbsp;0000</p>
+        <label class="field-label" for="code" data-en="SMS code">短信验证码</label>
+        <div class="code-row">
+          <input id="code" type="text" inputmode="numeric" maxlength="6" placeholder="6 位验证码" aria-describedby="feedback">
+          <button id="get-code" type="button" data-en="Get code">获取验证码</button>
+        </div>
+        <p class="feedback" id="feedback" role="status"></p>
+        <button class="primary" type="submit" data-en="Verify and connect">验证并上网</button>
+      </form>
+      <button class="method" type="button" aria-expanded="false" aria-controls="room-form">
+        <span class="symbol keycard" aria-hidden="true"></span>
+        <span><span data-en="Room number &amp; surname">房间号＋姓氏验证</span><small id="room-note" data-en="No SMS required">Room number &amp; surname</small></span>
+      </button>
+      <form class="card" id="room-form" autocomplete="off" hidden>
+        <label class="field-label" for="room" data-en="Room number">房间号</label>
+        <input id="room" inputmode="numeric" maxlength="6" aria-describedby="room-feedback">
+        <label class="field-label" for="surname" data-en="Surname">姓氏</label>
+        <input id="surname" maxlength="50" spellcheck="false" aria-describedby="room-feedback">
+        <p class="feedback" id="room-feedback" role="status"></p>
+        <button class="primary" type="submit" data-en="Verify and connect">验证并上网</button>
+      </form>
+    </div>
+    <p id="help" data-en="Need help? Contact the front desk.">遇到问题？请联系前台</p>
+    <footer data-en="Demo only · Use sample details. No SMS or WeChat access.">模拟联网 · 请使用示例信息，无需微信授权或真实短信</footer>
+  </section>
+
+  <section id="stay" aria-labelledby="stay-title" hidden>
+    <div class="connected">
+      <span class="check-circle" aria-hidden="true">✓</span>
+      <h1 id="stay-title" tabindex="-1" data-en="Wi-Fi connected">Wi-Fi 已连接</h1>
+      <span class="network">ATOUR Guest</span>
+    </div>
+
+    <section class="cast" aria-labelledby="cast-title">
+      <h2 id="cast-title" data-en="Cast to your TV">客房投屏</h2>
+      <p data-en="Watch videos on your room TV.">把手机里的影片投到电视上</p>
+      <button id="cast" type="button" aria-haspopup="dialog"><span class="screen" aria-hidden="true"></span><span data-en="Start casting">开始投屏</span></button>
+    </section>
+
+    <button id="supper" type="button" aria-haspopup="dialog">
+      <span class="bowl" aria-hidden="true"></span>
+      <span><b data-en="Late-night congee">深夜粥到</b><small data-en="21:30–23:00 · Restaurant, 1F">夜宵 21:30–23:00 · 一楼餐厅</small></span>
+      <span class="arrow" aria-hidden="true">›</span>
+    </button>
+
+    <section aria-labelledby="services-title">
+      <div class="service-heading">
+        <h2 id="services-title" data-en="Guest services">入住服务</h2>
+        <button id="city" type="button" aria-haspopup="dialog" data-en="Explore the city ›">城市探索 ›</button>
+      </div>
+      <div class="service-row">
+        <button class="tile" id="kit" type="button" aria-haspopup="dialog">
+          <img src="5827.jpg" alt="">
+          <b data-en="Atour essentials">亚朵锦囊</b><small data-en="Sleep and personal care">深睡好物与个护用品</small>
+        </button>
+        <button class="tile" id="delivery" type="button" aria-haspopup="dialog">
+          <img src="5828.jpg" alt="">
+          <b data-en="Room delivery">客房送物</b><small data-en="Request everyday items">预约生活小物送到房间</small>
+        </button>
+        <button class="tile" id="books" type="button" aria-haspopup="dialog">
+          <img src="5829.jpg" alt="">
+          <b data-en="Atour Library">竹居借阅</b><small data-en="Borrow here, return elsewhere">免费借书，异地归还</small>
+        </button>
+        <button class="tile" id="laundry" type="button" aria-haspopup="dialog">
+          <img src="5830.jpg" alt="">
+          <b data-en="Laundry pickup">洗衣取送</b><small data-en="Platinum · Select hotels">铂金会员 · 部分门店</small>
+        </button>
+      </div>
+    </section>
+
+    <section class="member" aria-labelledby="member-title">
+      <h2 id="member-title" data-en="Atour member benefits">亚朵会员礼遇</h2>
+      <p><span data-en="Room discounts, booking holds and late checkout.">房费折扣、预订保留、延迟退房</span><br><span data-en="Check your tier and benefits in the app.">在 App 查看你的等级和可用权益</span></p>
+      <a class="secondary" href="https://apps.apple.com/cn/app/id1113883381" target="_blank" rel="noopener noreferrer"><span data-en="Download the Atour app">下载亚朵 App</span> <span aria-hidden="true">&nbsp;↗</span></a>
+    </section>
+    <footer><span data-en="Demo only · Simulated Wi-Fi and hotel services">体验原型 · 联网状态与门店服务为演示</span><br><button class="reset" id="reset" type="button" data-en="Try another method">重新体验验证</button></footer>
+  </section>
+
+  <dialog id="details" aria-labelledby="details-title" aria-describedby="details-copy">
+    <img id="details-photo" hidden alt="">
+    <h2 id="details-title" tabindex="-1" autofocus></h2>
+    <p id="details-copy"></p>
+    <form method="dialog"><button class="primary" type="submit" data-en="Got it">知道了</button></form>
+  </dialog>
+</main>
+<script>
+  const sampleCode = "246810";
+  const byId = (id) => document.getElementById(id);
+  const verify = byId("verify");
+  const codeInput = byId("code");
+  const feedback = byId("feedback");
+  const details = byId("details");
+  const roomForm = byId("room-form");
+  const methods = document.querySelectorAll(".method[aria-controls]");
+  const labels = Array.from(document.querySelectorAll("[data-en]"), element => ({
+    element, zh: element.textContent, en: element.dataset.en
+  }));
+  let english = false;
+  let codeRequested = false;
+  let smsError = false;
+  let roomError = false;
+  const localize = (zh, en) => english ? en : zh;
+
+  function renderFeedback() {
+    feedback.classList.toggle("error", smsError);
+    codeInput.setAttribute("aria-invalid", String(smsError && codeRequested));
+    if (!codeRequested) {
+      feedback.textContent = localize("请先获取演示验证码。", "Tap Get code to see the demo code.");
+    } else {
+      const message = smsError
+        ? localize("验证码有误，请输入 ", "Incorrect code. Enter ")
+        : localize("演示验证码 ", "Demo code ");
+      feedback.textContent = message + sampleCode;
+    }
+    const roomHint = byId("room-feedback");
+    roomHint.classList.toggle("error", roomError);
+    roomHint.textContent = roomError
+      ? localize("信息不匹配，请输入 1208 和 王 或 Wang。", "No match. Use room 1208 and surname Wang.")
+      : localize("演示房间号 1208，姓氏 王 或 Wang", "Demo room 1208 · Surname Wang");
+  }
+
+  function renderLanguage() {
+    document.documentElement.lang = english ? "en" : "zh-CN";
+    document.title = localize("亚朵 · 酒店 Wi-Fi", "Atour · Hotel Wi-Fi");
+    for (const label of labels) {
+      label.element.textContent = english ? label.en : label.zh;
+    }
+    if (!byId("stay").hidden) byId("channel").textContent = localize("住中服务", "Guest services");
+    codeInput.placeholder = localize("6 位验证码", "6 digits");
+    renderFeedback();
+  }
+
+  byId("language").addEventListener("click", () => {
+    english = !english;
+    renderLanguage();
+  });
+
+  function expandMethod(selected) {
+    for (const method of methods) {
+      const expanded = method === selected;
+      method.setAttribute("aria-expanded", String(expanded));
+      byId(method.getAttribute("aria-controls")).hidden = !expanded;
+    }
+  }
+
+  for (const method of methods) {
+    method.addEventListener("click", () => {
+      expandMethod(method.getAttribute("aria-expanded") === "true" ? null : method);
+      if (method.getAttribute("aria-expanded") === "true") {
+        byId(method.getAttribute("aria-controls")).scrollIntoView({ block: "nearest" });
+      }
+    });
+  }
+
+  function showStay(isConnected) {
+    verify.reset();
+    roomForm.reset();
+    codeRequested = false;
+    smsError = false;
+    roomError = false;
+    expandMethod(null);
+    byId("auth").hidden = isConnected;
+    byId("stay").hidden = !isConnected;
+    renderLanguage();
+    window.scrollTo(0, 0);
+    byId(isConnected ? "stay-title" : "auth-title").focus({ preventScroll: true });
+  }
+
+  byId("wechat").addEventListener("click", () => showStay(true));
+  byId("get-code").addEventListener("click", () => {
+    codeRequested = true;
+    smsError = false;
+    renderFeedback();
+    codeInput.focus();
+  });
+  codeInput.addEventListener("input", () => {
+    codeInput.value = codeInput.value.replace(/[^0-9]/g, "");
+    smsError = false;
+    renderFeedback();
+  });
+  verify.addEventListener("submit", event => {
+    event.preventDefault();
+    if (codeRequested && codeInput.value === sampleCode) {
+      showStay(true);
+      return;
+    }
+    smsError = true;
+    renderFeedback();
+    (codeRequested ? codeInput : byId("get-code")).focus();
+  });
+
+  roomForm.addEventListener("input", () => {
+    roomError = false;
+    renderFeedback();
+  });
+  roomForm.addEventListener("submit", event => {
+    event.preventDefault();
+    const roomMatches = byId("room").value.trim() === "1208";
+    const surname = byId("surname").value.trim().toLowerCase();
+    if (roomMatches && ["王", "wang"].includes(surname)) {
+      showStay(true);
+      return;
+    }
+    roomError = true;
+    renderFeedback();
+    byId(roomMatches ? "surname" : "room").focus();
+  });
+  byId("reset").addEventListener("click", () => showStay(false));
+  renderLanguage();
+
+  const services = {
+    cast: ["连接本房电视", "打开房间电视的投屏页面，扫描电视上的配对码，再按电视提示选择播放设备。这里仅演示入口。"],
+    supper: ["深夜粥到", "示例：21:30–23:00，可到一楼餐厅享用夜宵。实际供应时间及地点以门店为准。"],
+    kit: ["亚朵锦囊", "想换个枕头，或是忘带了个护用品？在亚朵 App 的「行程助手」里打开「亚朵锦囊」，查看本店可选的深睡好物、个护用品和茶饮。"],
+    delivery: ["客房送物", "在亚朵 App 的「行程助手」里选择「客房送物」，挑选需要的生活用品，确认房间和配送信息后预约。"],
+    books: ["竹居借阅", "在竹居挑一本喜欢的书，扫码即可免费借阅。旅途中也可以在支持异地归还的门店还书。"],
+    laundry: ["洗衣取送", "铂金会员可在部分门店预约洗衣取送。打开亚朵 App 的「行程助手」，查看本店是否开放预约。"],
+    city: ["城市探索", "在亚朵 App 的「行程助手」里选择「城市探索」，看看当地人推荐的散步路线和人文去处。"]
+  };
+
+  const englishServices = {
+    cast: ["Connect to your room TV", "Open the casting menu on the TV, scan the pairing code and follow the on-screen instructions. This is a demo."],
+    supper: ["Late-night congee", "Sample hours are 21:30–23:00 at the restaurant on the first floor. Check with the hotel for current hours and location."],
+    kit: ["Atour essentials", "For pillows, toiletries and tea, check Atour essentials in the Trip Assistant section of the Atour app."],
+    delivery: ["Room delivery", "In the Atour app, open Trip Assistant and choose Room delivery. Select your items and confirm the room and delivery details."],
+    books: ["Atour Library", "Scan the code to borrow a book for free. You can return it at another participating hotel."],
+    laundry: ["Laundry pickup", "Platinum members can request laundry pickup at select hotels. Check availability in Trip Assistant in the Atour app."],
+    city: ["Explore the city", "Open Trip Assistant in the Atour app to find local recommendations for walks and cultural sights."]
+  };
+
+  for (const id of Object.keys(services)) {
+    byId(id).addEventListener("click", () => {
+      const [title, copy] = localize(services[id], englishServices[id]);
+      const picture = byId("details-photo");
+      const source = id === "city" ? "5831.jpg" : byId(id).querySelector("img")?.src;
+      picture.hidden = !source;
+      if (source) picture.src = source;
+      byId("details-title").textContent = title;
+      byId("details-copy").textContent = copy;
+      details.showModal();
+    });
+  }
+</script>
+</body>
+</html>

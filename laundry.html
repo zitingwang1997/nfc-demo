@@ -1,0 +1,319 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#faf8f5">
+  <meta name="robots" content="noindex,nofollow"><title>2 号洗衣机 · 亚朵洗衣进度</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #232b1d;
+      --brand: #2d4318;
+      --secondary: #5e6256;
+      --paper: #faf8f5;
+      --tint: #f2eee3;
+      --edge: #e0ddcf;
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
+      background: var(--paper);
+      color: var(--ink);
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    body { margin: 0; min-width: 280px; }
+    button { font: inherit; cursor: pointer; }
+    button:focus-visible { outline: 3px solid #70834e; outline-offset: 4px; }
+    .page {
+      width: min(100%, 470px);
+      min-height: 100svh;
+      margin-inline: auto;
+      padding: max(24px, env(safe-area-inset-top)) clamp(20px, 6vw, 31px) max(14px, env(safe-area-inset-bottom));
+    }
+    .masthead { display: flex; align-items: center; gap: 12px; font-size: 14px; font-weight: 600; }
+    .masthead b { font-size: 20px; font-weight: 760; letter-spacing: .09em; }
+    .masthead span { border-inline-start: 1px solid var(--edge); padding-inline-start: 12px; color: var(--secondary); }
+    .machine {
+      position: relative;
+      overflow: hidden;
+      margin-top: 22px;
+      padding: 24px 19px 23px;
+      border: 1px solid #e4e1d4;
+      border-radius: 29px;
+      text-align: center;
+      background: radial-gradient(ellipse at 50% 51%, #dfe5d1 0%, transparent 55%),
+                  linear-gradient(155deg, #f9f7ef, #f0efdf 56%, #f9f7ef);
+      box-shadow: inset 0 1px 0 #fff, 0 11px 26px -25px #424e30;
+    }
+    h1 { margin: 0 0 9px; line-height: 1.25; font-size: 23px; letter-spacing: .01em; font-weight: 700; }
+    .status {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 5px 10px;
+      background: #fafbf4b8;
+      color: var(--brand);
+      border: 1px solid #d8decc;
+      border-radius: 20px;
+      font-size: 12px;
+      font-weight: 640;
+    }
+    .status::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: #5c7744; }
+    .drum {
+      position: relative;
+      isolation: isolate;
+      width: clamp(154px, min(54vw, 30svh), 232px);
+      aspect-ratio: 1;
+      border-radius: 50%;
+      margin: 20px auto 17px;
+      background: conic-gradient(from 20deg, #fffff7, #aeb7a2 18%, #faf9f0 37%, #a2aa91 52%, #e3e8d9 70%, #fcfdf6 91%, #fffff7);
+      box-shadow: 0 17px 25px -15px #3943269c, 0 3px 5px #36482929, inset 0 0 0 1px #ffffffb8;
+    }
+    .drum::before {
+      content: "";
+      position: absolute;
+      inset: 2.5%;
+      border-radius: 50%;
+      background: linear-gradient(156deg,#bcc6b2,#f5f8ee 44%,#b6bea7 79%,#f9fcf3);
+      box-shadow: inset 0 0 0 1px #f6fff1ac, 0 0 0 1px #7e8a7144;
+    }
+    .drum::after {
+      content: "";
+      position: absolute;
+      z-index: 3;
+      width: 6%;
+      height: 21%;
+      right: 4%;
+      top: 39.5%;
+      border-radius: 72% 62% 58% 75%;
+      background: linear-gradient(90deg,#a9b599,#f5f6ed);
+      box-shadow: -1px 0 1px #5a695062, 1px 0 1px #f9fcf3ba;
+      transform: rotate(-5deg);
+    }
+    .glass {
+      overflow: hidden;
+      position: absolute;
+      z-index: 1;
+      inset: 10%;
+      border-radius: 50%;
+      border: 2px solid #86947b;
+      background: radial-gradient(ellipse at 38% 72%, #667f70, #354c44 55%, #172d26 84%);
+      box-shadow: 0 0 0 4px #52675857, 0 0 0 6px #eef5e58f;
+    }
+    .rotor {
+      position: absolute;
+      inset: 0;
+      border-radius: 50%;
+      animation: tumble 8s cubic-bezier(.47,.06,.5,.94) infinite;
+      background: repeating-conic-gradient(from 10deg, #e5f5e522 0 1deg, transparent 1deg 16deg);
+    }
+    .cloth { position: absolute; display: block; }
+    .cloth-white {
+      inset: 48% 38% 13% 8%;
+      transform: rotate(28deg);
+      border-radius: 20% 51% 32% 49%;
+      background: repeating-linear-gradient(120deg,#ffffff12 0 2px,transparent 2px 5px),
+                  linear-gradient(145deg,#fcfbf4 4%,#e0e6ec 30%,#9caa92 47%,#ebeced 64%,#879d8f 95%);
+      box-shadow: inset 0 -9px 16px #43544755, 0 2px 8px #122d26a6;
+    }
+    .cloth-sage {
+      inset: 33% 10% 32% 52%;
+      transform: rotate(-37deg);
+      border-radius: 32% 43% 47% 29%;
+      background: repeating-linear-gradient(15deg,#0c362a17 0 1px,transparent 1px 3px),
+                  linear-gradient(110deg,#bdceb0,#829e78 37%,#467458 57%,#a5ba93 81%);
+      box-shadow: inset 0 -6px 12px #193e3266, 0 6px 12px #122d26bb;
+    }
+    .cloth-dark {
+      inset: 12% 41% 65% 20%;
+      transform: rotate(-16deg);
+      border-radius: 59% 31% 33% 26%;
+      background: linear-gradient(164deg,#83a398,#456f62 46%,#2e4e47 73%,#699186);
+      box-shadow: inset 0 2px 5px #b7cfc06b, 0 4px 8px #122d26a6;
+    }
+    .water {
+      position: absolute;
+      inset: 58% -19% -38%;
+      border-top: 1px solid #c5eadc85;
+      border-radius: 42% 48% 0 0 / 19% 22% 0 0;
+      background: linear-gradient(#a6ddc345, #42857350 51%, #214e43aa);
+      animation: slosh 4.8s ease-in-out infinite alternate;
+    }
+    .glass::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: 50%;
+      box-shadow: inset 0 0 18px 8px #10292199;
+      background: radial-gradient(ellipse at 29% 15%,#f8fff2ad 0%,#d0efe02b 17%,transparent 47%),
+                  linear-gradient(151deg,transparent 30%,#e1f7e732 31%,#ffffff0f 48%,transparent 49%);
+    }
+    @keyframes tumble {
+      0% { transform: rotate(-15deg); }
+      51% { transform: rotate(262deg); }
+      100% { transform: rotate(345deg); }
+    }
+    @keyframes slosh {
+      from { transform: rotate(-9deg) translateY(0); }
+      to { transform: rotate(11deg) translateY(-7%); }
+    }
+    .remaining { margin: 0; color: var(--secondary); font-size: 13px; font-weight: 540; }
+    .time { margin: 1px 0 0; line-height: .98; color: var(--brand); }
+    .time strong {
+      font-family: "Avenir Next", -apple-system, sans-serif;
+      font-size: clamp(61px, 17vw, 78px);
+      font-weight: 650;
+      letter-spacing: -.065em;
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+    .time span { margin-inline-start: 8px; font-size: 18px; font-weight: 650; }
+    .action {
+      width: 100%;
+      min-height: 53px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      color: #fff;
+      background: var(--brand);
+      border: 1px solid transparent;
+      border-radius: 15px;
+      font-weight: 650;
+      font-size: 15px;
+      line-height: 1.4;
+    }
+    .action:active { filter: brightness(.88); }
+    .main-action { margin-top: 18px; }
+    .action small { font-size: inherit; font-weight: 540; }
+    .bell {
+      position: relative;
+      display: inline-block;
+      width: 13px;
+      height: 13px;
+      margin: -3px 3px 0 0;
+      border: 1.5px solid currentColor;
+      border-radius: 8px 8px 3px 3px;
+    }
+    .bell::after {
+      content: "";
+      position: absolute;
+      bottom: -4px;
+      left: 3px;
+      width: 4px;
+      height: 2px;
+      background: currentColor;
+      border-radius: 0 0 4px 4px;
+    }
+    footer { margin-top: 13px; text-align: center; color: var(--secondary); font-size: 11px; }
+    dialog {
+      position: fixed;
+      inset: auto 0 0;
+      width: min(100%, 470px);
+      max-width: 100%;
+      max-height: calc(100% - 16px);
+      overflow: auto;
+      padding: 10px 24px max(20px, env(safe-area-inset-bottom));
+      border: 1px solid var(--edge);
+      border-bottom: 0;
+      border-radius: 25px 25px 0 0;
+      background: white;
+      color: var(--ink);
+      box-shadow: 0 -12px 60px #2938211f;
+    }
+    dialog[open] { animation: sheet-in .23s ease-out both; }
+    dialog::backdrop { background: #27322280; }
+    @keyframes sheet-in { from { transform: translateY(28px); opacity: .3; } }
+    .handle { width: 32px; height: 4px; border-radius: 4px; background: var(--edge); margin: 0 auto 19px; }
+    dialog h2 { margin: 0; font-size: 21px; letter-spacing: .01em; }
+    .sheet-copy { margin: 10px 0 18px; font-size: 15px; color: var(--secondary); line-height: 1.65; }
+    .demo-info {
+      padding: 10px 12px;
+      margin: 0 0 16px;
+      border-radius: 10px;
+      background: var(--tint);
+      color: #4f5d40;
+      font-size: 12px;
+      line-height: 1.55;
+    }
+    .dismiss {
+      display: block;
+      width: 100%;
+      min-height: 44px;
+      margin-top: 6px;
+      border: 0;
+      background: none;
+      color: var(--secondary);
+      font-size: 14px;
+    }
+    @media (min-width: 620px) {
+      :root { background: #eeede6; }
+      .page { background: var(--paper); border-inline: 1px solid var(--edge); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <header class="masthead"><b>亚朵</b><span>洗衣服务</span></header>
+    <section class="machine" aria-labelledby="machine-name">
+      <h1 id="machine-name">2 号洗衣机</h1>
+      <div class="status">正在洗涤</div>
+      <div class="drum" aria-hidden="true">
+        <div class="glass">
+          <div class="rotor"><i class="cloth cloth-white"></i><i class="cloth cloth-sage"></i><i class="cloth cloth-dark"></i></div>
+          <div class="water"></div>
+        </div>
+      </div>
+      <p class="remaining">预计还剩</p>
+      <p class="time"><strong>18</strong><span>分钟</span></p>
+    </section>
+    <button class="action main-action" type="button" id="show-reminder" aria-haspopup="dialog">
+      <span class="bell" aria-hidden="true"></span>快洗好时提醒我
+    </button>
+    <footer>体验原型 · 演示数据</footer>
+  </main>
+  <dialog id="reminder" aria-labelledby="reminder-title" aria-describedby="reminder-description">
+    <div class="handle" aria-hidden="true"></div>
+    <div id="offer">
+      <h2 id="reminder-title" tabindex="-1" autofocus>在亚朵 App 开启提醒</h2>
+      <p class="sheet-copy" id="reminder-description">开启后，预计洗好前 5 分钟提醒你。</p>
+      <p class="demo-info">演示版仅展示 App 引导流程，暂不发送提醒。</p>
+      <button class="action" id="show-app-demo" type="button">去亚朵 App 开启 <small aria-hidden="true">↗</small></button>
+    </div>
+    <div id="app-demo" hidden>
+      <h2 tabindex="-1" id="demo-title">亚朵 App · 洗衣提醒</h2>
+      <p class="sheet-copy" id="demo-description">正式流程会在 App 打开 2 号洗衣机的提醒设置。</p>
+      <p class="demo-info">App 跳转示意 · 当前原型未接入亚朵 App，也未开启提醒。</p>
+    </div>
+    <form method="dialog">
+      <button class="dismiss" id="dismiss" type="submit">暂不开启</button>
+    </form>
+  </dialog>
+  <script>
+    const reminder = document.querySelector("#reminder");
+    const showReminder = document.querySelector("#show-reminder");
+    const showAppDemo = document.querySelector("#show-app-demo");
+    const offer = document.querySelector("#offer");
+    const appDemo = document.querySelector("#app-demo");
+    const dismiss = document.querySelector("#dismiss");
+
+    function setAppPreview(isPreview) {
+      offer.hidden = isPreview;
+      appDemo.hidden = !isPreview;
+      dismiss.textContent = isPreview ? "返回洗衣进度" : "暂不开启";
+      reminder.setAttribute("aria-labelledby", isPreview ? "demo-title" : "reminder-title");
+      reminder.setAttribute("aria-describedby", isPreview ? "demo-description" : "reminder-description");
+    }
+
+    showReminder.addEventListener("click", () => {
+      setAppPreview(false);
+      reminder.showModal();
+    });
+    showAppDemo.addEventListener("click", () => {
+      setAppPreview(true);
+      document.querySelector("#demo-title").focus();
+    });
+    reminder.addEventListener("close", () => showReminder.focus());
+  </script>
+</body>
+</html>
