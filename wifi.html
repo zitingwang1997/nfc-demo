@@ -158,48 +158,40 @@ footer { margin-top: 17px; text-align: center; color: var(--muted); font-size: 1
   border-bottom-color: currentColor;
   filter: drop-shadow(0 -1px white);
 }
-#supper {
-  background: linear-gradient(115deg, #f0e6ce, #faf2e1);
-  width: 100%;
-  margin-top: 12px;
-  padding: 14px;
-  border: 0;
-  border-radius: 14px;
-  display: flex;
-  gap: 13px;
-  align-items: center;
-  text-align: left;
-  color: #543e22;
+.benefit {
+  width: 100%; margin-top: 12px; padding: 14px 13px; border: 0;
+  border-radius: 14px; display: flex; align-items: center; gap: 10px;
+  text-align: left; color: var(--green);
+  background: linear-gradient(110deg, #ece0c1, #faf2df);
 }
-.bowl {
-  width: 35px;
-  height: 17px;
-  margin: 12px 3px 0;
-  position: relative;
-  border-radius: 0 0 22px 22px;
-  background: linear-gradient(110deg,#835d2e,#c69751);
+.benefit b { display: block; font-size: 16px; line-height: 1.3; }
+.benefit small { display: block; margin-top: 4px; color: #625742; font-size: 12px; }
+.benefit-icon {
+  width: 48px; min-height: 39px; flex: none; display: grid; place-items: center;
+  background: #28442f; color: #f5dfab; border-radius: 7px; font-size: 13px;
+  font-weight: 750; letter-spacing: -.4px; transform: rotate(-7deg);
+  box-shadow: 0 4px 9px #543d2338;
 }
-.bowl::after {
-  content: "";
-  position: absolute;
-  inset: -4px 0 auto;
-  height: 8px;
-  border: 2px solid #996f37;
-  border-radius: 100%;
-  background: #fff9e9;
+.benefit-photo { width: 49px; height: 49px; border-radius: 8px; object-fit: cover; flex: none; }
+.banner-cta {
+  flex: none; margin-left: auto; padding: 8px 10px; border-radius: 20px;
+  background: var(--green); color: white; font-size: 12px; font-weight: 650;
 }
-.bowl::before {
-  content: "〰";
-  position: absolute;
-  left: 9px;
-  top: -22px;
-  transform: rotate(90deg);
-  font-size: 16px;
-  color: #916735;
+.office {
+  min-height: 175px; isolation: isolate; position: relative;
+  background: radial-gradient(ellipse at right top,#566b4a,#253b29 68%,#223427);
 }
-#supper b { font-size: 16px; }
-#supper small { display: block; margin-top: 4px; font-size: 12px; }
-.arrow { margin-left: auto; font-size: 21px; font-weight: 350; }
+.office .office-copy { position: relative; z-index: 1; }
+.office .kicker { color: #f1dfb6; font-size: 12px; letter-spacing: .14em; margin: 0 0 5px; }
+.office .office-copy > p:last-of-type { max-width: 68%; line-height: 1.5; }
+.office img { position: absolute; right: 0; bottom: 13px; width: 37%; max-height: 88%; object-fit: contain; }
+#details-app { margin-bottom: 8px; }
+@media(max-width: 350px) {
+  .benefit { gap: 7px; padding-inline: 10px; }
+  .benefit-icon,.benefit-photo { width: 40px; }
+  .benefit b { font-size: 14px; }
+  .banner-cta { padding-inline: 8px; }
+}
 .service-heading { display: flex; align-items: center; justify-content: space-between; margin: 17px 0 8px; }
 #city { padding: 8px 0 8px 12px; background: none; border: none; color: var(--green); font-size: 13px; }
 .service-row { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 12px; }
@@ -382,10 +374,26 @@ dialog button { width: 100%; }
       <button id="cast" type="button" aria-haspopup="dialog"><span class="screen" aria-hidden="true"></span><span data-en="Start casting">开始投屏</span></button>
     </section>
 
-    <button id="supper" type="button" aria-haspopup="dialog">
-      <span class="bowl" aria-hidden="true"></span>
-      <span><b data-en="Late-night congee">深夜粥到</b><small data-en="21:30–23:00 · Restaurant, 1F">夜宵 21:30–23:00 · 一楼餐厅</small></span>
-      <span class="arrow" aria-hidden="true">›</span>
+    <button class="benefit" id="iqiyi" type="button" aria-haspopup="dialog">
+      <span class="benefit-icon" aria-hidden="true">iQIYI</span>
+      <span><b data-en="2-day iQIYI membership">爱奇艺 2 天会员</b><small data-en="Watch on your room TV">大屏追剧，尽享好时光</small></span>
+      <span class="banner-cta" data-en="Claim in app ›">去亚朵 App 领取 ›</span>
+    </button>
+
+    <section id="office-hero" class="cast office" aria-labelledby="office-title" hidden>
+      <div class="office-copy">
+        <p class="kicker" data-en="Atour essentials">住中锦囊</p>
+        <h2 id="office-title" data-en="Borrow office equipment">办公设备借用</h2>
+        <p data-en="Charging cables · Adapters · External monitors">充电线 · 转接线 · 外接显示器</p>
+        <button id="office" type="button" aria-haspopup="dialog"><span data-en="Borrow in the Atour app">去亚朵 App 借用</span><span aria-hidden="true">›</span></button>
+      </div>
+      <img src="wifi-office.png" alt="">
+    </section>
+
+    <button class="benefit" id="laundry-feature" type="button" aria-haspopup="dialog" hidden>
+      <img class="benefit-photo" src="5830.jpg" alt="">
+      <span><b data-en="Laundry pickup">洗衣取送</b><small data-en="Book pickup and room delivery">预约取衣，洗好送回房间</small></span>
+      <span class="banner-cta" data-en="Book in app ›">去 App 预约 ›</span>
     </button>
 
     <section aria-labelledby="services-title">
@@ -425,6 +433,7 @@ dialog button { width: 100%; }
     <img id="details-photo" hidden alt="">
     <h2 id="details-title" tabindex="-1" autofocus></h2>
     <p id="details-copy"></p>
+    <a class="secondary" id="details-app" href="https://apps.apple.com/cn/app/id1113883381" target="_blank" rel="noopener noreferrer" data-en="View Atour on the App Store ↗" hidden>在 App Store 查看亚朵 ↗</a>
     <form method="dialog"><button class="primary" type="submit" data-en="Got it">知道了</button></form>
   </dialog>
 </main>
@@ -551,11 +560,29 @@ dialog button { width: 100%; }
     byId(roomMatches ? "surname" : "room").focus();
   });
   byId("reset").addEventListener("click", () => showStay(false));
+  const business = new URLSearchParams(location.search).get("stay") === "business";
+  const casting = byId("cast").closest("section");
+  const laundryTile = byId("laundry");
+  byId("iqiyi").hidden = business;
+  byId("office-hero").hidden = !business;
+  byId("laundry-feature").hidden = !business;
+  if (business) {
+    const castTile = byId("cast");
+    castTile.className = "tile";
+    castTile.innerHTML = '<img src="5831.jpg" alt=""><b data-en="Room TV casting">客房投屏</b><small data-en="Watch videos on the room TV">把影片投到房间电视</small>';
+    for (const element of castTile.querySelectorAll("[data-en]")) {
+      labels.push({ element, zh: element.textContent, en: element.dataset.en });
+    }
+    laundryTile.hidden = true;
+    document.querySelector(".service-row").append(castTile);
+    casting.hidden = true;
+  }
   renderLanguage();
 
   const services = {
     cast: ["连接本房电视", "打开房间电视的投屏页面，扫描电视上的配对码，再按电视提示选择播放设备。这里仅演示入口。"],
-    supper: ["深夜粥到", "示例：21:30–23:00，可到一楼餐厅享用夜宵。实际供应时间及地点以门店为准。"],
+    iqiyi: ["爱奇艺 2 天会员", "演示领取流程。活动开放时，可在亚朵 App 查看领取资格和使用说明。"],
+    office: ["办公设备借用", "演示借用流程。在亚朵 App 打开「行程助手」，可查看本店可借设备和预约方式。"],
     kit: ["亚朵锦囊", "想换个枕头，或是忘带了个护用品？在亚朵 App 的「行程助手」里打开「亚朵锦囊」，查看本店可选的深睡好物、个护用品和茶饮。"],
     delivery: ["客房送物", "在亚朵 App 的「行程助手」里选择「客房送物」，挑选需要的生活用品，确认房间和配送信息后预约。"],
     books: ["竹居借阅", "在竹居挑一本喜欢的书，扫码即可免费借阅。旅途中也可以在支持异地归还的门店还书。"],
@@ -565,7 +592,8 @@ dialog button { width: 100%; }
 
   const englishServices = {
     cast: ["Connect to your room TV", "Open the casting menu on the TV, scan the pairing code and follow the on-screen instructions. This is a demo."],
-    supper: ["Late-night congee", "Sample hours are 21:30–23:00 at the restaurant on the first floor. Check with the hotel for current hours and location."],
+    iqiyi: ["2-day iQIYI membership", "Demo claim flow. When available, check eligibility and instructions in the Atour app."],
+    office: ["Borrow office equipment", "Demo booking flow. Open Trip Assistant in the Atour app to check equipment and book at your hotel."],
     kit: ["Atour essentials", "For pillows, toiletries and tea, check Atour essentials in the Trip Assistant section of the Atour app."],
     delivery: ["Room delivery", "In the Atour app, open Trip Assistant and choose Room delivery. Select your items and confirm the room and delivery details."],
     books: ["Atour Library", "Scan the code to borrow a book for free. You can return it at another participating hotel."],
@@ -573,9 +601,12 @@ dialog button { width: 100%; }
     city: ["Explore the city", "Open Trip Assistant in the Atour app to find local recommendations for walks and cultural sights."]
   };
 
-  for (const id of Object.keys(services)) {
+  const serviceButtons = [...Object.keys(services), "laundry-feature"];
+  for (const id of serviceButtons) {
     byId(id).addEventListener("click", () => {
-      const [title, copy] = localize(services[id], englishServices[id]);
+      const service = id === "laundry-feature" ? "laundry" : id;
+      const [title, copy] = localize(services[service], englishServices[service]);
+      byId("details-app").hidden = !["iqiyi", "office", "laundry"].includes(service);
       const picture = byId("details-photo");
       const source = id === "city" ? "5831.jpg" : byId(id).querySelector("img")?.src;
       picture.hidden = !source;
